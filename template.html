@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>역대급 반등, 그런데 오늘 밤이 진짜 시험 — 초보자 가이드북 (2026.06.10)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;--bg2:#0f1620;--panel:#141c28;--panel2:#1a2433;--line:#243245;
+    --ink:#e8eef6;--ink-dim:#9fb0c4;--ink-faint:#647183;
+    --up:#ff5d6c;--down:#5b9dff;--green:#3ad6a0;--gold:#ffce54;--amber:#ffb454;--purple:#c98bff;--orange:#ff7a59;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .display{font-family:'Space Grotesk','Noto Sans KR',sans-serif}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(900px 500px at 12% -5%, rgba(255,93,108,.07), transparent 60%),
+      radial-gradient(800px 600px at 92% 8%, rgba(255,206,84,.08), transparent 60%),
+      radial-gradient(700px 700px at 50% 115%, rgba(91,157,255,.05), transparent 60%)}
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 22px}
+
+  /* HERO */
+  .hero{padding:64px 0 44px;border-bottom:1px solid var(--line);text-align:center}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,206,84,.3);border-radius:30px;padding:6px 15px;background:rgba(255,206,84,.06)}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1.title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,6vw,54px);line-height:1.1;letter-spacing:-.02em;margin:22px 0 12px}
+  h1.title .grad{background:linear-gradient(100deg,var(--up),var(--gold) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{font-size:clamp(15px,2vw,18px);color:var(--ink-dim);max-width:680px;margin:0 auto 24px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+  .meta-chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-dim);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+  .meta-chip b{color:var(--ink)}
+
+  /* 숫자 보드 */
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 0}
+  .bcell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center}
+  .bcell .bn{font-family:'Space Grotesk';font-weight:700;font-size:clamp(17px,3vw,25px);line-height:1}
+  .bcell .bl{font-size:11.5px;color:var(--ink-dim);margin-top:7px}
+  .bcell .bd{font-family:'JetBrains Mono';font-size:11px;font-weight:700;margin-top:4px}
+  .down-c{color:var(--down)} .up-c{color:var(--up)}
+
+  /* 읽는 법 */
+  .howto{margin:30px 0;padding:18px 22px;border-radius:14px;background:rgba(255,206,84,.06);border:1px solid rgba(255,206,84,.28);font-size:14px;color:var(--ink-dim)}
+  .howto b{color:var(--gold)}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  .step-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:12px;color:var(--gold);margin-bottom:14px;font-weight:700;letter-spacing:.05em}
+  .step-tag .sq{width:24px;height:24px;border-radius:7px;background:rgba(255,206,84,.15);display:flex;align-items:center;justify-content:center}
+  h2.sec{font-family:'Space Grotesk','Noto Sans KR';font-weight:700;font-size:clamp(22px,3.6vw,32px);line-height:1.2;margin-bottom:10px;letter-spacing:-.01em}
+  .lead{font-size:15.5px;color:var(--ink-dim);margin-bottom:24px;max-width:730px}
+
+  /* 비유 박스 */
+  .analogy{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:20px 0;position:relative;overflow:hidden}
+  .analogy::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),var(--amber))}
+  .analogy .at{font-family:'Space Grotesk';font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--gold);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .analogy p{font-size:14.5px;color:var(--ink-dim)}
+  .analogy b{color:var(--ink)}
+
+  /* 용어풀이 */
+  .term{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;font-size:13.5px;color:var(--ink-dim)}
+  .term .tw{font-weight:700;color:var(--down);margin-right:6px}
+
+  /* 카드 */
+  .domino{display:flex;flex-direction:column;gap:0;margin:22px 0}
+  .dcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;position:relative;margin-bottom:30px}
+  .dcard:last-child{margin-bottom:0}
+  .dcard::after{content:"▼";position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:15px}
+  .dcard:last-child::after{display:none}
+  .dcard .dnum{font-family:'JetBrains Mono';font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .dcard h3{font-size:17px;font-weight:700;margin-bottom:6px}
+  .dcard p{font-size:14px;color:var(--ink-dim)}
+
+  /* 균열 그리드 (반등의 질) */
+  .cracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+  @media(max-width:640px){.cracks{grid-template-columns:1fr}}
+  .crack{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+  .crack::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--amber)}
+  .crack h4{font-size:15.5px;font-weight:700;margin-bottom:6px}
+  .crack p{font-size:13px;color:var(--ink-dim)}
+  .crack .cnum{font-family:'Space Grotesk';font-weight:700;font-size:21px;color:var(--amber);margin-bottom:5px}
+
+  /* 시나리오 */
+  .scen{display:flex;flex-direction:column;gap:14px;margin:18px 0}
+  .scen-row{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .scen-row .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+  .scen-row .sh .name{font-weight:700;font-size:15.5px}
+  .scen-row .sh .pct{font-family:'Space Grotesk';font-size:24px;font-weight:700}
+  .bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .scen-row .desc{font-size:13.5px;color:var(--ink-dim);margin-top:10px}
+
+  /* 연쇄 체인 */
+  .chain{display:flex;flex-direction:column;gap:0;margin:14px 0 0}
+  .clink{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px 18px;position:relative;margin-bottom:30px;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center}
+  .clink:last-child{margin-bottom:0}
+  .clink::before{content:"▼";position:absolute;bottom:-22px;left:24px;color:var(--ink-faint);font-size:13px}
+  .clink:last-child::before{display:none}
+  .clink .cstep{min-width:54px;height:30px;border-radius:8px;background:rgba(91,157,255,.12);color:var(--down);font-family:'Space Grotesk';font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .clink.good .cstep{background:rgba(58,214,160,.12);color:var(--green)}
+  .clink.warn .cstep{background:rgba(255,93,108,.12);color:var(--up)}
+  .clink h4{font-size:14px;font-weight:700;margin-bottom:3px}
+  .clink p{font-size:12.5px;color:var(--ink-dim)}
+  .clink .ev{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink-faint);margin-top:5px;display:block}
+
+  /* 갈림길 축 */
+  .loop{background:rgba(255,206,84,.06);border:1px solid rgba(255,206,84,.3);border-radius:13px;padding:16px 20px;margin:18px 0;font-size:13.5px;color:var(--ink-dim)}
+  .loop .lt{font-weight:700;color:var(--gold);font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .loop b{color:var(--ink)}
+
+  /* 체크리스트 */
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  @media(max-width:640px){.checks{grid-template-columns:1fr}}
+  .ck{border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+  .ck.good{background:rgba(58,214,160,.06);border-color:rgba(58,214,160,.3)}
+  .ck.bad{background:rgba(255,93,108,.06);border-color:rgba(255,93,108,.3)}
+  .ck h4{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .ck.good h4{color:var(--green)} .ck.bad h4{color:var(--up)}
+  .ck ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .ck li{font-size:13px;color:var(--ink-dim);padding-left:20px;position:relative}
+  .ck.good li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+  .ck.bad li::before{content:"✕";position:absolute;left:0;color:var(--up);font-weight:700}
+
+  /* 일정 타임라인 */
+  .agenda{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+  .ag{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 18px}
+  .ag .when{font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--gold)}
+  .ag h4{font-size:14.5px;font-weight:700;margin-bottom:2px}
+  .ag p{font-size:12.5px;color:var(--ink-dim)}
+  .ag.hot{border-color:rgba(255,206,84,.4);background:rgba(255,206,84,.05)}
+
+  /* 행동수칙 */
+  .donts{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+  .dont{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .dont .dicon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;background:var(--panel2)}
+  .dont h4{font-size:15.5px;margin-bottom:4px}
+  .dont p{font-size:13.5px;color:var(--ink-dim)}
+
+  .callout{border-radius:14px;padding:20px 24px;margin:20px 0;font-size:14px;border:1px solid var(--line);background:var(--panel)}
+  .callout.warn{border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.06)}
+  .callout.good{border-color:rgba(58,214,160,.32);background:rgba(58,214,160,.06)}
+  .callout .ct{font-family:'Space Grotesk';font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;color:var(--amber)}
+  .callout.good .ct{color:var(--green)}
+  .callout p{color:var(--ink-dim)}
+  .callout b{color:var(--ink)}
+
+  footer{padding:40px 0 70px}
+  .disc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;font-size:12.5px;color:var(--ink-faint);line-height:1.85}
+  .disc b{color:var(--ink-dim)}
+  .disc .dt{font-family:'Space Grotesk';font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:640px){.board{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker"><span class="dot"></span>{{ TODAY_DATE }} 작성 · 시황 요약 · 초보자 가이드북</span>
+    <h1 class="title display">{{ AI_MAIN_TITLE }}</h1>
+    <p class="subtitle">{{ AI_SUBTITLE }}</p>
+    <div class="meta-row">
+      <span class="meta-chip">생성일 <b>{{ TODAY_DATE }}</b></span>
+      <span class="meta-chip">난이도 <b>초보 OK</b></span>
+    </div>
+
+    <div class="board">
+      <div class="bcell"><div class="bn {{ KOSPI_COLOR }}">{{ KOSPI_VAL }}</div><div class="bl">코스피 (전일)</div><div class="bd {{ KOSPI_COLOR }}">{{ KOSPI_CHANGE }}</div></div>
+      <div class="bcell"><div class="bn {{ SKH_COLOR }}">{{ SKH_VAL }}</div><div class="bl">SK하이닉스 (전일)</div><div class="bd {{ SKH_COLOR }}">{{ SKH_CHANGE }}</div></div>
+      <div class="bcell"><div class="bn {{ NDX_COLOR }}">{{ NDX_VAL }}</div><div class="bl">나스닥 (간밤 미국)</div><div class="bd {{ NDX_COLOR }}">{{ NDX_CHANGE }}</div></div>
+      <div class="bcell"><div class="bn {{ VIX_COLOR }}">{{ VIX_VAL }}</div><div class="bl">VIX (공포지수)</div><div class="bd {{ VIX_COLOR }}">시장 변동성</div></div>
+    </div>
+    <div class="howto">
+      📖 <b>이 가이드 읽는 법:</b> ①어제 무슨 일이 → ②왜 이렇게 튀었나 → ③반등의 '속사정' → ④시나리오 → ⑤행동수칙 순서입니다.
+    </div>
+  </header>
+
+  {{ AI_CONTENT }}
+
+</div>
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    function showAll(){ els.forEach(function(el){ el.classList.add('in'); }); }
+    if(!('IntersectionObserver' in window)){ showAll(); return; }
+    try{
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function(el){ io.observe(el); });
+    }catch(err){ showAll(); return; }
+    function sweep(){
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els.forEach(function(el){ if(el.getBoundingClientRect().top < vh*0.92){ el.classList.add('in'); } });
+    }
+    window.addEventListener('scroll', sweep, {passive:true});
+    window.addEventListener('resize', sweep);
+    sweep();
+    setTimeout(showAll, 4000);
+  })();
+</script>
+</body>
+</html>
