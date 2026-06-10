@@ -33,7 +33,7 @@ jobs:
         python daily_report_maker.py
 
     - name: 생성된 HTML 결과물 저장 (Artifact)
-      uses: actions/artifacts@v4
+      uses: actions/upload-artifact@v4  #  정상 수정
       with:
         name: daily-stock-report-${{ github.run_id }}
         path: 주식가이드북_*.html
